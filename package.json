@@ -1,0 +1,75 @@
+{
+  "name": "refine-loop",
+  "version": "1.0.0",
+  "description": "MCP server that orchestrates a build-review-fix loop for iterative code refinement",
+  "type": "module",
+  "main": "build/src/index.js",
+  "bin": {
+    "refine-loop": "build/src/index.js"
+  },
+  "exports": {
+    ".": {
+      "import": "./build/src/index.js",
+      "types": "./build/src/index.d.ts"
+    },
+    "./types": {
+      "import": "./build/src/types.js",
+      "types": "./build/src/types.d.ts"
+    },
+    "./state-machine": {
+      "import": "./build/src/state-machine.js",
+      "types": "./build/src/state-machine.d.ts"
+    }
+  },
+  "files": [
+    "build/src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "ISC",
+  "author": "refine-loop contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/clawback-labs/refine-loop.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "code-refinement",
+    "code-review",
+    "llm",
+    "benchmark",
+    "prompt-engineering"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node build/src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/ bench/ tests/",
+    "format": "prettier --write \"src/**/*.ts\" \"bench/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"bench/**/*.ts\" \"tests/**/*.ts\"",
+    "bench:run": "npm run build && node build/bench/run-benchmark.js",
+    "bench:report": "npm run build && node build/bench/generate-report.js",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^10.0.1",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.8.1",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.56.0",
+    "vitest": "^4.0.18"
+  }
+}
